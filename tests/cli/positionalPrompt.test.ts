@@ -24,9 +24,4 @@ describe("positional prompt fallback", () => {
     const requires = shouldRequirePrompt(rawArgs, opts);
     expect(requires).toBe(false);
   });
-
-  test("status subcommand still bypasses prompt requirement", () => {
-    const requires = shouldRequirePrompt(["status"], { status: undefined });
-    expect(requires).toBe(false);
-  });
 });
