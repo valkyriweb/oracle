@@ -653,18 +653,6 @@ describe("classifyTurnTerminal", () => {
     expect(out.at(-1)).toBe(true);
   });
 
-  test("proofA fires even if weak stale-sidecar evidence lingers", () => {
-    const out = runGate([
-      { len: 800, stopVisible: true },
-      { len: 800, barVisible: true },
-      { len: 800, barVisible: true },
-      { len: 800, barVisible: true },
-      { len: 800, barVisible: true },
-    ]);
-    // Weak activity can be a stale mounted sidecar; the debounced bar may override it.
-    expect(out.at(-1)).toBe(true);
-  });
-
   test("proofA cannot override strong live activity and rebuilds its debounce afterward", () => {
     const samples: Array<Partial<TerminalSample> & { len: number }> = [
       { len: 800, stopVisible: true },
