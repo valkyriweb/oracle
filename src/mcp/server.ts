@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import "dotenv/config";
+import { runMcpCli } from "../cli/mcpCommand.js";
 import process from "node:process";
 import { pathToFileURL } from "node:url";
 import { randomUUID } from "node:crypto";
@@ -307,6 +307,7 @@ export function parseHttpArgs(
 }
 
 export async function startMcpServer(argv: string[] = process.argv.slice(2)): Promise<void> {
+  await import("dotenv/config");
   const http = parseHttpArgs(argv);
   if (http) {
     await startMcpHttpServer(http);
@@ -326,7 +327,7 @@ export function shouldStartMcpServerFromModule(
 }
 
 if (shouldStartMcpServerFromModule()) {
-  startMcpServer().catch((error) => {
+  runMcpCli().catch((error) => {
     console.error("Failed to start oracle-mcp:", error);
     process.exitCode = 1;
   });
