@@ -5,7 +5,7 @@
 | **Upstream**            | https://github.com/steipete/oracle (MIT)                                                                                         |
 | **Fork**                | https://github.com/valkyriweb/oracle                                                                                             |
 | **Forked from**         | `main` @ `c5839ef6` ("docs: credit browser model picker fix"), 2026-06-23                                                        |
-| **Last upstream merge** | `f80ba1fa` (upstream main after 0.28.0), 2026-12-26 |
+| **Last upstream merge** | `f80ba1fa` (upstream main after 0.28.0), 2026-12-26                                                                              |
 | **Distribution**        | Local build, run via the shim `~/.local/bin/oracle` → `dist/bin/oracle-cli.js`. Not published; not installed through npm global. |
 | **Upstreaming**         | Not planned (private-use fork, per Luke). The fork patches below fix genuine upstream bugs and could be PR'd later if desired.   |
 
