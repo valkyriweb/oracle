@@ -2,11 +2,132 @@
 
 ## Unreleased
 
-- CLI: reject overflowing numeric timeouts instead of accepting infinity; finite fractional-second timeouts remain supported.
-- Fork/browser: add browser-only GPT-6 Astra aliases, select the current `Latest` model row only with verified GPT-6 UI evidence, and keep Pro as an independently verified thinking effort. Preserves subscription/Claude-bridge behavior.
-- Browser: recognize current ChatGPT composer controls, scoped Web Search menu rows, and semantic search pills; support English and Simplified Chinese labels while preserving navigation and full-prompt verification. Thanks @xiaozhi747 (#608).
+- Browser: recover from a frozen ChatGPT tab during answers and Deep Research. Reattach to the saved conversation without sending the prompt again. Thanks @CandyButcher27 (#700).
+- Browser: find GPT-6 under Older models and verify its Power slider. Prefer the exact model over Latest and recognize Light on the six-position Power slider. Thanks @postoso (#659) and @alexph-dev (#647).
+- Browser: use the checked model when the Advanced menu lists every option, so Oracle switches to the requested version and reports it accurately. Thanks @SebTardif (#583).
+- Browser: include Power slider values, visibility and redacted tier announcements in picker diagnostics when effort selection fails. Thanks @bsidecreativeworks-creator (#649).
+- Browser: archive only the chat created by the run and ignore unrelated Restore controls and unarchive notices. Thanks @SebTardif (#589).
+- Serve: check remote project and conversation links before starting browser runs.
+- Update Markdansi to keep streamed Markdown blocks intact and remove extra blank lines from code blocks, TokenTally to count cached input once and recognize camelCase cache reads, and Sweet Cookie to support custom Chromium data directories on macOS.
 
+## 0.28.0 - 2026-12-23
+
+**Highlights:** Claude now defaults to Opus 5.6 and Sonnet 5.6. To stay on 5.5, use `--model claude-opus-5-5` or `--model claude-sonnet-5-5`.
+
+- Claude API now selects Opus 5.6 for `claude` and `opus`, and Sonnet 5.6 for `sonnet`. Both default to medium effort. Explicit 5.5 IDs keep their defaults. Oracle uses the corresponding dotted IDs on OpenRouter and flags answers cut short by output or context limits. Cost estimates include reported cache usage and apply Haiku 5.5’s higher rates to the whole request above 100,000 input tokens.
+- API: Oracle no longer reserves 4,000 tokens for web search on Claude and other models without search support.
+
+[npm](https://www.npmjs.com/package/@steipete/oracle/v/0.28.0) · [Registry tarball](https://registry.npmjs.org/@steipete/oracle/-/oracle-0.28.0.tgz) · [Integrity metadata](https://registry.npmjs.org/@steipete%2foracle/0.28.0) · [0.28.0 candidate CI](https://github.com/steipete/oracle/actions/runs/51358250172)
+
+## 0.27.3 - 2026-12-22
+
+**Highlights:** Fixed a data loss bug that could delete your entire session history when you asked for help or passed an empty session ID (#693, #695).
+
+Since Oracle’s first npm release (1.0.0, before the switch to 0.x), `oracle status --clear --all --model --help` and `oracle status "" --clear --all` could both delete every session. The same bug affected `oracle session`. Oracle now shows help or rejects the empty ID before deleting anything.
+
+**Update your scripts.** Omit an option when it has no value instead of passing an empty string. If a session ID is empty, stop the script. Omitting the ID from `--clear --all` still deletes every session.
+
+- CLI: prevent `status --clear --all` and `session --clear --all` from deleting the entire session history when an ID is blank or a missing option value swallows help or another flag. Reject blank inputs and unsupported `--model` filters on cleanup. Help exits before startup. Negative numbers and prompts such as `--prompt "- list the bugs"` still work.
+- Docs: remove the outdated model recommendation from CLI help and clarify which model `--model claude` selects.
+
+[npm](https://www.npmjs.com/package/@steipete/oracle/v/0.27.3) · [Registry tarball](https://registry.npmjs.org/@steipete/oracle/-/oracle-0.27.3.tgz) · [Integrity metadata](https://registry.npmjs.org/@steipete%2foracle/0.27.3) · [CI proof](https://github.com/steipete/oracle/actions/runs/51191099311)
+
+## 0.27.2 - 2026-12-22
+
+**Highlights:** Oracle no longer saves an empty answer as a success when a gateway sends no chat chunks, and it verifies thinking time in ChatGPT’s new slider layout. Thanks @postoso for the browser fix.
+
+- API: report a gateway that sends no streaming chat chunks instead of saving an empty answer as a success.
+- Browser: verify thinking time when ChatGPT nests the Power row inside the slider, including when Pro is already selected. Thanks @postoso (#652).
+- CLI: emit parseable JSON for API and browser previews, show the assembled API prompt in full previews, and apply file limits and request overhead consistently. Reject conflicting preview and clipboard flags.
+- Sessions: count the files selected by globs and exclusions, and show where the request was actually saved with `session --path`.
+- Docs: remove a stale `oracle serve` token from debugging examples (#689).
+- Docs: wrap long option and environment variable names so reference tables fit narrow screens.
+- Dependencies: update OpenAI, Google GenAI, DevTools and pnpm while preserving Gemini preview endpoints and Node 24 proxy support.
+
+**Known issue:** Selecting GPT-6 under “Older models” in ChatGPT can still fail in browser mode (#659, #647). The fix in #690 is awaiting a test with a signed-in account. API mode is unaffected.
+
+[npm](https://www.npmjs.com/package/@steipete/oracle/v/0.27.2) · [Registry tarball](https://registry.npmjs.org/@steipete/oracle/-/oracle-0.27.2.tgz) · [Integrity metadata](https://registry.npmjs.org/@steipete%2foracle/0.27.2) · [CI proof](https://github.com/steipete/oracle/actions/runs/51127075637)
+
+## 0.27.1 - 2026-12-21
+
+**Highlights:** Oracle now verifies attachments when ChatGPT renders your prompt as Markdown and once again accepts Gemini Deep Think in CLI and MCP browser runs.
+
+- Browser: verify attachments when ChatGPT renders Markdown in the sent prompt and distinguish a mismatched prompt from missing files. Thanks @Sogl (#660).
+- Browser: wait for a late Send button before using the Enter fallback for text-only prompts. Thanks @liby (#662).
+- Gemini: accept Deep Think in CLI and MCP browser runs while keeping it unavailable in API mode. Thanks @ha-quang-vu (#665).
+- MCP: resolve each panel member’s provider URL independently when no shared API endpoint is configured.
+- Dependencies: refresh the OpenAI and MCP clients, browser tools, and TypeScript while keeping Node 24 support and the two-day release cooldown.
+
+[npm](https://www.npmjs.com/package/@steipete/oracle/v/0.27.1) · [Registry tarball](https://registry.npmjs.org/@steipete/oracle/-/oracle-0.27.1.tgz) · [Integrity metadata](https://registry.npmjs.org/@steipete%2foracle/0.27.1) · [CI proof](https://github.com/steipete/oracle/actions/runs/50782319817)
+
+## 0.27.0 - 2026-12-12
+
+**Highlights:** Oracle now uses GPT-6.3 Astra by default for API runs and accounts for cache reads and writes in cost estimates. Browser runs still default to GPT-6 Pro.
+
+- OpenAI: default API runs and `latest` to GPT-6.3 Astra, account for cached input, and verify the exact ChatGPT Work model. GPT-6 Pro remains the browser default; use GPT-6.2 Astra for API Pro mode.
+
+- Dependencies: refresh compatible provider, cookie, token accounting, browser-test, and development packages plus setup-node, retaining Node 24, the Gemini API version, and the two-day release cooldown.
+
+[npm](https://www.npmjs.com/package/@steipete/oracle/v/0.27.0) · [Registry tarball](https://registry.npmjs.org/@steipete/oracle/-/oracle-0.27.0.tgz) · [Integrity metadata](https://registry.npmjs.org/@steipete%2foracle/0.27.0) · [CI proof](https://github.com/steipete/oracle/actions/runs/49031972889)
+
+## 0.26.0 - 2026-12-09
+
+**Highlights:** Use GPT-6 Pro by default for browser runs and opt into Gemini Extended Thinking through the local DOM transport.
+
+- Browser: default omitted CLI/MCP model requests to GPT-6 Pro, preserve the API default and explicit/saved model or effort preferences, and explain how to recover when Pro is unavailable. Thanks @jamesyc (#512).
+
+- Gemini: add explicit local `--gemini-browser-mode dom` for text-only Extended Thinking and verify thinking-mode titles, accessible labels, and subtitles without HTTP fallback. Thanks @Gerry9000 (#511).
+
+[npm](https://www.npmjs.com/package/@steipete/oracle/v/0.26.0) · [Registry tarball](https://registry.npmjs.org/@steipete/oracle/-/oracle-0.26.0.tgz) · [Integrity metadata](https://registry.npmjs.org/@steipete%2foracle/0.26.0) · [CI proof](https://github.com/steipete/oracle/actions/runs/48219705675)
+
+## 0.25.0 - 2026-12-05
+
+**Highlights:** Review with current OpenAI, Claude 5, and Gemini models, and verify browser model families and Max effort precisely.
+
+- Models: default to GPT-6.2 Astra, Claude Opus 5.5, and Gemini 4 Carbon; add current public GPT, Claude 5, and Gemini catalogs with pricing, budgets, effort validation, compatibility aliases, and retirement guidance.
+- Browser: match current ChatGPT Work model families and versions exactly, resolve `latest` to the current model, verify Max and Pro effort suffixes independently, and reject unverified new Gemini web routes instead of substituting a model.
+
+- Browser: recognize the open chat's header “Chat actions” menu for archiving and avoid falling back to composer or sidebar controls. Thanks @larsmartens (#639).
+- Browser: add opt-in `--browser-model-strategy strict` to reject missing model-label evidence before submission, including read-only verification on follow-ups. Thanks @postoso (#501).
+- Docs: explain attachment focus recovery, duplicate-session checks, browser response deadlines, and persistent-profile challenge recovery. Thanks @zianai and @hoyanhan (#498, #542).
+
+[npm](https://www.npmjs.com/package/@steipete/oracle/v/0.25.0) · [Registry tarball](https://registry.npmjs.org/@steipete/oracle/-/oracle-0.25.0.tgz) · [Integrity metadata](https://registry.npmjs.org/@steipete%2foracle/0.25.0) · [CI proof](https://github.com/steipete/oracle/actions/runs/47599033839)
+
+## 0.24.0 - 2026-12-05
+
+**Highlights:** Support current Pro and effort sliders, preserve browser model selection, and include remote authentication and dependency security fixes.
+
+- Browser: recognize four-tier Pro and six-tier effort sliders, preserve the selected model family, roll back unavailable-tier probes, and stop retries when rollback cannot leave Pro; recognize composer triggers in plain forms across locales. Thanks @rszrszrsz.
+- Browser: keep search statuses naming Cloudflare nonfatal while preserving explicit authentication/challenge warnings. Thanks @OmerFarukOruc (#634).
+- Remote: compare bearer tokens in constant time across health, run submission, and artifact transfer. Thanks @ofri-peretz (#633).
+- Dependencies: refresh compatible provider, browser, and development packages, including cross-spawn and WebSocket security fixes; retain GenAI 2.x, Undici 7, Node 24, and the two-day release cooldown.
+- Refresh compatible cookie, rendering, OpenAI, Chrome protocol, lint, and test dependencies while retaining the Gemini API version and Node 24 runtime floor.
+
+[npm](https://www.npmjs.com/package/@steipete/oracle/v/0.24.0) · [Registry tarball](https://registry.npmjs.org/@steipete/oracle/-/oracle-0.24.0.tgz) · [Integrity metadata](https://registry.npmjs.org/@steipete%2foracle/0.24.0) · [CI proof](https://github.com/steipete/oracle/actions/runs/47446401294)
+
+## 0.23.1 - 2026-11-15
+
+**Highlights:** Fail promptly on ChatGPT connection warnings and include Hono and Undici security updates.
+
+- Browser: fail promptly on ChatGPT’s “No response from ChatGPT. Check your connection.” warning instead of waiting for the full response timeout, without retrying or resubmitting the prompt. Thanks @aaronedev (#625).
+- Dependencies: patch Hono to 4.13.16, its Node adapter to 2.1.6, and Undici to 7.30.2; refresh compatible provider, browser, and tooling dependencies while retaining Node >=24 and the two-day release cooldown.
+
+[npm](https://www.npmjs.com/package/@steipete/oracle/v/0.23.1) · [Registry tarball](https://registry.npmjs.org/@steipete/oracle/-/oracle-0.23.1.tgz) · [Integrity metadata](https://registry.npmjs.org/@steipete%2foracle/0.23.1) · [CI proof](https://github.com/steipete/oracle/actions/runs/43584380594)
+
+## 0.23.0 - 2026-11-05
+
+**Highlights:** Run current ChatGPT Deep Research flows, select models on localized pages, and recover image-only replies and exited sessions.
+
+- Browser: run Deep Research in the current ChatGPT app: select it from the composer overlay menu, preserve multiline prompt whitespace beside its app mention chip, recognize its report iframe, and wait for the report to finish. Thanks @codjjj.
+- Browser: capture ChatGPT image-only replies that current ChatGPT marks only with `data-conversation-role`, so `--generate-image` saves the image instead of waiting until the response timeout. Thanks @codjjj.
+- Browser: find the ChatGPT model/effort trigger by its composer-scoped `data-composer-navigation-target="reasoning"` attribute now that `data-codex-intelligence-trigger` is gone, fixing `Unable to locate the ChatGPT model selector button` on localized (ja-JP) UIs (#614). Thanks @kiyo-e and @masahiroono36.
+- Browser: recognize current ChatGPT composer controls, scoped Web Search menu rows, and semantic search pills; support English and Simplified Chinese labels while preserving navigation and full-prompt verification. Thanks @xiaozhi747 (#608).
+- Browser/TUI: honor saved browser settings in the interactive wizard and recognize Linux Brave executables during owned-profile cleanup; fixes #616 and #617, thanks @OmerFarukOruc.
+- CLI: record foreground worker PIDs and report orphaned sessions as failed immediately when their worker exits, instead of leaving stale `running` sessions until the zombie timeout. Thanks @hubofvalley.
+- Dependencies: update Inquirer, OpenAI, qs, DevTools protocol types, and formatter/linter tooling after the two-day cooldown; retain Node >=24 and all security overrides.
 - Dependencies: update dotenv, the MCP SDK 1.x development client, and es-toolkit after the two-day cooldown; retain Node >=24 and Undici 7.
+
+[npm](https://www.npmjs.com/package/@steipete/oracle/v/0.23.0) · [Registry tarball](https://registry.npmjs.org/@steipete/oracle/-/oracle-0.23.0.tgz) · [Integrity metadata](https://registry.npmjs.org/@steipete%2foracle/0.23.0) · [CI proof](https://github.com/steipete/oracle/actions/runs/42072062870)
 
 ## 0.22.2 - 2026-10-26
 
